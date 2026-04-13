@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Kido's Electronic Shop | Muhoho Avenue, Nairobi</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&family=Rajdhani:wght@300;400;500;600;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+</head>
+<body>
+
+  <!-- LOADER -->
+  <div class="loader" id="loader">
+    <div class="loader-inner">
+      <div class="loader-logo">KIDO'S</div>
+      <div class="loader-bar"><div class="loader-fill"></div></div>
+    </div>
+  </div>
+
+  <!-- NOTIFICATION TOAST -->
+  <div class="toast" id="toast"></div>
+
+  <!-- NAVBAR -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-left">
+      <div class="logo">
+        <span class="logo-icon"><i class="fas fa-bolt"></i></span>
+        <div class="logo-text">
+          <span class="logo-main">KIDO'S</span>
+          <span class="logo-sub">ELECTRONIC SHOP</span>
+        </div>
+      </div>
+    </div>
+    <div class="nav-center">
+      <ul class="nav-links">
+        <li><a href="#home" class="nav-link active">Home</a></li>
+        <li><a href="#products" class="nav-link">Products</a></li>
+        <li><a href="#categories" class="nav-link">Categories</a></li>
+        <li><a href="#deals" class="nav-link">Deals</a></li>
+        <li><a href="#contact" class="nav-link">Contact</a></li>
+      </ul>
+    </div>
+    <div class="nav-right">
+      <div class="search-bar">
+        <input type="text" id="searchInput" placeholder="Search products..." />
+        <button class="search-btn" onclick="searchProducts()"><i class="fas fa-search"></i></button>
+      </div>
+      <button class="cart-btn" id="cartBtn" onclick="toggleCart()">
+        <i class="fas fa-shopping-cart"></i>
+        <span class="cart-count" id="cartCount">0</span>
+      </button>
+      <button class="hamburger" id="hamburger" onclick="toggleMobile()"><i class="fas fa-bars"></i></button>
+    </div>
+  </nav>
+
+  <!-- MOBILE MENU -->
+  <div class="mobile-menu" id="mobileMenu">
+    <ul>
+      <li><a href="#home" onclick="closeMobile()">Home</a></li>
+      <li><a href="#products" onclick="closeMobile()">Products</a></li>
+      <li><a href="#categories" onclick="closeMobile()">Categories</a></li>
+      <li><a href="#deals" onclick="closeMobile()">Deals</a></li>
+      <li><a href="#contact" onclick="closeMobile()">Contact</a></li>
+    </ul>
+  </div>
+
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <div class="hero-bg">
+      <div class="grid-overlay"></div>
+      <div class="orb orb1"></div>
+      <div class="orb orb2"></div>
+      <div class="orb orb3"></div>
+    </div>
+    <div class="hero-content">
+      <div class="hero-badge"><i class="fas fa-map-marker-alt"></i> Muhoho Avenue · Opposite Nairobi South</div>
+      <h1 class="hero-title">
+        <span class="line1">POWER UP</span>
+        <span class="line2">YOUR WORLD</span>
+      </h1>
+      <p class="hero-sub">Nairobi's premier destination for cutting-edge electronics. From phones to laptops, smart gadgets to accessories — we've got the tech that moves you.</p>
+      <div class="hero-cta">
+        <a href="#products" class="btn-primary">Shop Now <i class="fas fa-arrow-right"></i></a>
+        <a href="#deals" class="btn-secondary">View Deals</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><span class="stat-num">500+</span><span class="stat-label">Products</span></div>
+        <div class="stat-div"></div>
+        <div class="stat"><span class="stat-num">10K+</span><span class="stat-label">Customers</span></div>
+        <div class="stat-div"></div>
+        <div class="stat"><span class="stat-num">5★</span><span class="stat-label">Rated</span></div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="phone-mockup">
+        <div class="phone-ring ring1"></div>
+        <div class="phone-ring ring2"></div>
+        <div class="phone-ring ring3"></div>
+        <div class="phone-icon"><i class="fas fa-mobile-alt"></i></div>
+      </div>
+    </div>
+    <div class="scroll-indicator">
+      <span>Scroll</span>
+      <div class="scroll-line"></div>
+    </div>
+  </section>
+
+  <!-- MARQUEE STRIP -->
+  <div class="marquee-strip">
+    <div class="marquee-track">
+      <span>📱 Smartphones</span><span>💻 Laptops</span><span>🎧 Headphones</span><span>📺 Smart TVs</span><span>⌚ Smartwatches</span><span>🖨️ Printers</span><span>🎮 Gaming</span><span>🔌 Accessories</span>
+      <span>📱 Smartphones</span><span>💻 Laptops</span><span>🎧 Headphones</span><span>📺 Smart TVs</span><span>⌚ Smartwatches</span><span>🖨️ Printers</span><span>🎮 Gaming</span><span>🔌 Accessories</span>
+    </div>
+  </div>
+
+  <!-- CATEGORIES -->
+  <section class="categories" id="categories">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Browse By</span>
+        <h2 class="section-title">Categories</h2>
+      </div>
+      <div class="category-grid">
+        <div class="cat-card" onclick="filterCategory('phones')">
+          <div class="cat-icon"><i class="fas fa-mobile-alt"></i></div>
+          <span class="cat-name">Smartphones</span>
+          <span class="cat-count">48 items</span>
+        </div>
+        <div class="cat-card" onclick="filterCategory('laptops')">
+          <div class="cat-icon"><i class="fas fa-laptop"></i></div>
+          <span class="cat-name">Laptops</span>
+          <span class="cat-count">32 items</span>
+        </div>
+        <div class="cat-card" onclick="filterCategory('audio')">
+          <div class="cat-icon"><i class="fas fa-headphones-alt"></i></div>
+          <span class="cat-name">Audio</span>
+          <span class="cat-count">65 items</span>
+        </div>
+        <div class="cat-card" onclick="filterCategory('tvs')">
+          <div class="cat-icon"><i class="fas fa-tv"></i></div>
+          <span class="cat-name">Smart TVs</span>
+          <span class="cat-count">20 items</span>
+        </div>
+        <div class="cat-card" onclick="filterCategory('wearables')">
+          <div class="cat-icon"><i class="fas fa-watch"></i></div>
+          <span class="cat-name">Wearables</span>
+          <span class="cat-count">28 items</span>
+        </div>
+        <div class="cat-card" onclick="filterCategory('accessories')">
+          <div class="cat-icon"><i class="fas fa-plug"></i></div>
+          <span class="cat-name">Accessories</span>
+          <span class="cat-count">120 items</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DEALS BANNER -->
+  <section class="deals-banner" id="deals">
+    <div class="deal-content">
+      <span class="deal-tag">🔥 Flash Sale</span>
+      <h2>Up to <span class="deal-percent">40% OFF</span> on Selected Items</h2>
+      <p>Limited time offer. Grab the best deals before they're gone!</p>
+      <div class="countdown">
+        <div class="cd-box"><span id="cdH">08</span><label>Hrs</label></div>
+        <div class="cd-sep">:</div>
+        <div class="cd-box"><span id="cdM">45</span><label>Min</label></div>
+        <div class="cd-sep">:</div>
+        <div class="cd-box"><span id="cdS">00</span><label>Sec</label></div>
+      </div>
+      <a href="#products" class="btn-primary">Grab Deal <i class="fas fa-bolt"></i></a>
+    </div>
+    <div class="deal-visual">
+      <div class="deal-orb"></div>
+      <div class="deal-icon"><i class="fas fa-laptop"></i></div>
+    </div>
+  </section>
+
+  <!-- PRODUCTS -->
+  <section class="products-section" id="products">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Our Store</span>
+        <h2 class="section-title">Featured Products</h2>
+      </div>
+      <div class="filter-bar">
+        <button class="filter-btn active" onclick="filterCategory('all', this)">All</button>
+        <button class="filter-btn" onclick="filterCategory('phones', this)">Phones</button>
+        <button class="filter-btn" onclick="filterCategory('laptops', this)">Laptops</button>
+        <button class="filter-btn" onclick="filterCategory('audio', this)">Audio</button>
+        <button class="filter-btn" onclick="filterCategory('tvs', this)">TVs</button>
+        <button class="filter-btn" onclick="filterCategory('wearables', this)">Wearables</button>
+        <button class="filter-btn" onclick="filterCategory('accessories', this)">Accessories</button>
+      </div>
+      <div class="products-grid" id="productsGrid"></div>
+    </div>
+  </section>
+
+  <!-- WHY CHOOSE US -->
+  <section class="features">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Why Us</span>
+        <h2 class="section-title">Why Kido's?</h2>
+      </div>
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feat-icon"><i class="fas fa-shield-alt"></i></div>
+          <h3>Genuine Products</h3>
+          <p>100% authentic electronics with manufacturer warranties on every purchase.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feat-icon"><i class="fas fa-tags"></i></div>
+          <h3>Best Prices</h3>
+          <p>Competitive pricing with regular deals and loyalty discounts for our customers.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feat-icon"><i class="fas fa-tools"></i></div>
+          <h3>Expert Support</h3>
+          <p>Knowledgeable staff to help you choose the perfect device for your needs.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feat-icon"><i class="fas fa-undo-alt"></i></div>
+          <h3>Easy Returns</h3>
+          <p>Hassle-free return and exchange policy within 7 days of purchase.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section class="testimonials">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Reviews</span>
+        <h2 class="section-title">What Customers Say</h2>
+      </div>
+      <div class="testi-grid">
+        <div class="testi-card">
+          <div class="stars">★★★★★</div>
+          <p>"Bought my Samsung S24 here. Amazing service and genuine product. The staff was very knowledgeable!"</p>
+          <div class="testi-author"><div class="avatar">JM</div><span>James M. · Nairobi</span></div>
+        </div>
+        <div class="testi-card">
+          <div class="stars">★★★★★</div>
+          <p>"Best electronics shop along Muhoho Avenue. Got a great deal on my MacBook. Highly recommended!"</p>
+          <div class="testi-author"><div class="avatar">AW</div><span>Amina W. · Nairobi</span></div>
+        </div>
+        <div class="testi-card">
+          <div class="stars">★★★★☆</div>
+          <p>"Kido's has a wide variety of products and their prices are unbeatable. My go-to shop for electronics."</p>
+          <div class="testi-author"><div class="avatar">PO</div><span>Peter O. · Nairobi</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="contact" id="contact">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Find Us</span>
+        <h2 class="section-title">Visit Our Shop</h2>
+      </div>
+      <div class="contact-grid">
+        <div class="contact-info">
+          <div class="info-card">
+            <div class="info-icon"><i class="fas fa-map-marker-alt"></i></div>
+            <div>
+              <h4>Location</h4>
+              <p>Muhoho Avenue, Opposite Nairobi South<br/>Nairobi, Kenya</p>
+            </div>
+          </div>
+          <div class="info-card">
+            <div class="info-icon"><i class="fas fa-phone-alt"></i></div>
+            <div>
+              <h4>Phone</h4>
+              <p>+254 700 000 000<br/>+254 720 000 000</p>
+            </div>
+          </div>
+          <div class="info-card">
+            <div class="info-icon"><i class="fas fa-clock"></i></div>
+            <div>
+              <h4>Working Hours</h4>
+              <p>Mon – Sat: 8:00 AM – 8:00 PM<br/>Sunday: 10:00 AM – 6:00 PM</p>
+            </div>
+          </div>
+          <div class="info-card">
+            <div class="info-icon"><i class="fas fa-envelope"></i></div>
+            <div>
+              <h4>Email</h4>
+              <p>info@kidoselectronics.co.ke</p>
+            </div>
+          </div>
+          <div class="social-links">
+            <a href="#" class="soc-btn"><i class="fab fa-facebook-f"></i></a>
+            <a href="#" class="soc-btn"><i class="fab fa-instagram"></i></a>
+            <a href="#" class="soc-btn"><i class="fab fa-whatsapp"></i></a>
+            <a href="#" class="soc-btn"><i class="fab fa-twitter"></i></a>
+          </div>
+        </div>
+        <div class="contact-form-wrap">
+          <form class="contact-form" onsubmit="submitForm(event)">
+            <h3>Send a Message</h3>
+            <div class="form-row">
+              <input type="text" placeholder="Your Name" required />
+              <input type="email" placeholder="Email Address" required />
+            </div>
+            <input type="text" placeholder="Subject" required />
+            <textarea rows="5" placeholder="Your message..." required></textarea>
+            <button type="submit" class="btn-primary full-width">Send Message <i class="fas fa-paper-plane"></i></button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="logo">
+            <span class="logo-icon"><i class="fas fa-bolt"></i></span>
+            <div class="logo-text">
+              <span class="logo-main">KIDO'S</span>
+              <span class="logo-sub">ELECTRONIC SHOP</span>
+            </div>
+          </div>
+          <p>Your trusted partner for all electronics needs in Nairobi. Quality guaranteed, prices unmatched.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#products">Products</a></li>
+            <li><a href="#deals">Deals</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Categories</h4>
+          <ul>
+            <li><a href="#products" onclick="filterCategory('phones')">Smartphones</a></li>
+            <li><a href="#products" onclick="filterCategory('laptops')">Laptops</a></li>
+            <li><a href="#products" onclick="filterCategory('audio')">Audio</a></li>
+            <li><a href="#products" onclick="filterCategory('tvs')">Smart TVs</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Newsletter</h4>
+          <p>Get deals and updates straight to your inbox.</p>
+          <div class="newsletter">
+            <input type="email" id="newsletterEmail" placeholder="Enter email" />
+            <button onclick="subscribeNewsletter(event)"><i class="fas fa-arrow-right"></i></button>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2025 Kido's Electronic Shop · Muhoho Avenue, Nairobi · All Rights Reserved</p>
+        <div class="payment-icons">
+          <span>M-PESA</span><span>VISA</span><span>MASTERCARD</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- CART SIDEBAR -->
+  <div class="cart-overlay" id="cartOverlay" onclick="toggleCart()"></div>
+  <div class="cart-sidebar" id="cartSidebar">
+    <div class="cart-header">
+      <h3><i class="fas fa-shopping-cart"></i> Your Cart</h3>
+      <button onclick="toggleCart()"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="cart-items" id="cartItems"></div>
+    <div class="cart-footer">
+      <div class="cart-total">
+        <span>Total:</span>
+        <span id="cartTotal">KSh 0</span>
+      </div>
+      <button class="btn-primary full-width" onclick="checkout()">Checkout <i class="fas fa-arrow-right"></i></button>
+    </div>
+  </div>
+
+  <!-- BACK TO TOP -->
+  <button class="back-top" id="backTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+    <i class="fas fa-chevron-up"></i>
+  </button>
+
+  <script src="script.js"></script>
+</body>
+</html>
